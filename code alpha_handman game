@@ -1,0 +1,58 @@
+import random
+import tkinter as tk
+
+# Predefined words
+words = ["apple", "chair", "house", "river", "plane"]
+word = random.choice(words)
+
+guessed_letters = []
+incorrect_guesses = 0
+max_guesses = 6
+
+display = ["_"] * len(word)
+
+# --- Functions ---
+def guess_letter(letter):
+    global incorrect_guesses
+
+    if letter in guessed_letters:
+        message_label.config(text="Already guessed!")
+        return
+
+    guessed_letters.append(letter)
+
+    if letter in word:
+        for i in range(len(word)):
+            if word[i] == letter:
+                display[i] = letter
+        message_label.config(text="Correct!")
+    else:
+        incorrect_guesses += 1
+        message_label.config(text="Wrong!")
+
+    update_display()
+    check_game_status()
+
+def update_display():
+    word_label.config(text=" ".join(display))
+    guesses_label.config(
+        text=f"Incorrect guesses left: {max_guesses - incorrect_guesses}"
+    )
+
+def check_game_status():
+    if "_" not in display:
+        message_label.config(text="You won!")
+        disable_buttons()
+    elif incorrect_guesses >= max_guesses:
+        message_label.config(text=f"Game Over! Word was: {word}")
+        disable_buttons()
+
+def disable_buttons():
+    for btn in letter_buttons:
+        btn.config(state="disabled")
+
+# --- GUI Setup ---
+window = tk.Tk()
+window.title("Hangman Game")
+
+word_label = tk_
